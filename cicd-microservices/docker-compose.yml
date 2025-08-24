@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  user-service:
+    build: ./services/user-service
+    ports: [ "8000:8000" ]
+  order-service:
+    build: ./services/order-service
+    environment:
+      USER_URL: "http://user-service:8000/users/1"
+    ports: [ "3001:3001" ]
+    depends_on:
+      - user-service
